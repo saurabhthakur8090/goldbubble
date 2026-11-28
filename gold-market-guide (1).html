@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Market Guide</title>
+<style>
+  :root{
+    --gold:#b8860b; --gold-2:#d4af37; --gold-light:#f6ecc9;
+    --ink:#1d1d1f; --muted:#6b6b72; --bg:#fbfaf6; --card:#ffffff; --line:#e7e2d3;
+    --dark:#14120e; --up:#1f7a3d; --down:#b3261e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--gold)}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(20,18,14,.96);color:#fff;backdrop-filter:blur(6px)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:.5px;color:var(--gold-2);font-size:18px}
+  .nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}
+  .nav a{color:#e9e4d6;text-decoration:none;font-size:14px}
+  .nav a:hover{color:var(--gold-2)}
+  .hero{background:radial-gradient(circle at 80% 20%,#3a2f12 0%,var(--dark) 55%);color:#fff;padding:70px 0 60px}
+  .hero h1{font-size:44px;margin:0 0 10px;line-height:1.15}
+  .hero h1 span{color:var(--gold-2)}
+  .hero p{max-width:680px;color:#d9d3c2;font-size:17px;margin:0 0 24px}
+  .ticker{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:16px 20px;min-width:170px}
+  .stat small{display:block;color:#bfb89f;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+  .stat strong{font-size:24px;color:#fff}
+  .stat em{font-style:normal;font-size:13px;color:#e8c96a}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section:nth-of-type(even){background:#fff}
+  h2{font-size:30px;margin:0 0 6px}
+  .kicker{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;margin-bottom:6px}
+  .lead{color:var(--muted);max-width:760px;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:#3d3d44;font-size:15px}
+  .icon{width:42px;height:42px;border-radius:10px;background:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:var(--dark);color:var(--gold-2);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .tag.up{background:#e3f4ea;color:var(--up)}
+  .tag.down{background:#fbe5e3;color:var(--down)}
+  .tag.neutral{background:#efeee9;color:#55555c}
+  .factor{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+  .factor .n{width:44px;height:44px;border-radius:50%;background:var(--dark);color:var(--gold-2);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .factor h3{margin:2px 0 4px;font-size:18px}
+  .factor p{margin:0;color:#3d3d44;font-size:15px}
+  .calc{background:var(--dark);color:#fff;border-radius:18px;padding:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:end}
+  .calc label{display:block;font-size:13px;color:#cfc7ad;margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px}
+  .calc input,.calc select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #3b3426;background:#1f1b14;color:#fff;font-size:16px}
+  .calc .out{background:var(--gold);color:#14120e;border-radius:12px;padding:16px;font-weight:700}
+  .calc .out small{display:block;font-weight:500;opacity:.8}
+  .calc .out span{font-size:26px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}.hero h1{font-size:32px}}
+  ul.clean{padding-left:20px;margin:8px 0}
+  ul.clean li{margin-bottom:8px;color:#3d3d44}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  details summary{cursor:pointer;font-weight:600}
+  details p{color:#3d3d44;margin:10px 0 0}
+  .note{background:#fff8e1;border-left:4px solid var(--gold);padding:14px 18px;border-radius:8px;font-size:14px;color:#4a4330;margin-top:20px}
+  .chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  footer{background:var(--dark);color:#b9b29a;padding:36px 0;font-size:14px}
+  footer strong{color:var(--gold-2)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <div class="brand">GOLD&nbsp;GUIDE</div>
+    <ul>
+      <li><a href="#price">Price</a></li>
+      <li><a href="#basics">Basics</a></li>
+      <li><a href="#factors">Why it moves</a></li>
+      <li><a href="#purity">Purity</a></li>
+      <li><a href="#calc">Calculator</a></li>
+      <li><a href="#invest">Ways to invest</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker" style="color:#d4af37">Market intelligence &middot; November 2026</div>
+    <h1>Gold: the complete <span>market guide</span></h1>
+    <p>Prices, purity, the forces that move gold, how to measure its value, and how to invest in it. Everything you need in one place.</p>
+    <div class="ticker">
+      <div class="stat"><small>Spot price (USD/oz)</small><strong>~$3,723</strong><em>Latest reading found: Nov 18, 2026</em></div>
+      <div class="stat"><small>Per gram (24K, USD)</small><strong>~$119.70</strong><em>Derived from spot</em></div>
+      <div class="stat"><small>Reported yearly high</small><strong>~$5,598</strong><em>2026 peak (per market data)</em></div>
+      <div class="stat"><small>Troy ounce</small><strong>31.1035 g</strong><em>Standard trading unit</em></div>
+    </div>
+  </div>
+</div>
+
+<section id="price">
+  <div class="wrap">
+    <div class="kicker">Live snapshot</div>
+    <h2>Recent gold price movement</h2>
+    <p class="lead">Approximate daily reference prices for November 2026, compiled from published market reports. Sources differ slightly by time of day and by spot versus futures quotes.</p>
+    <div class="chart">
+      <svg viewBox="0 0 900 320" width="100%" role="img" aria-label="Gold price in November 2026">
+        <defs>
+          <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#d4af37" stop-opacity=".45"/>
+            <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- grid lines: 3600 at y=280, 4200 at y=40 -->
+        <g stroke="#e7e2d3" stroke-width="1">
+          <line x1="60" y1="40" x2="880" y2="40"/>
+          <line x1="60" y1="100" x2="880" y2="100"/>
+          <line x1="60" y1="160" x2="880" y2="160"/>
+          <line x1="60" y1="220" x2="880" y2="220"/>
+          <line x1="60" y1="280" x2="880" y2="280"/>
+        </g>
+        <g font-size="12" fill="#6b6b72">
+          <text x="10" y="44">$4,200</text>
+          <text x="10" y="104">$4,000</text>
+          <text x="10" y="164">$3,800</text>
+          <text x="10" y="224">$3,600</text>
+          <text x="10" y="284">$3,400</text>
+        </g>
+        <!-- points (x spaced across 1 Nov - 18 Nov), y = 280 - (price-3400)*0.2 -->
+        <polygon fill="url(#g)" points="60,280 60,122 180,79 300,89 420,39 540,57 660,92 780,141 860,134 880,134 880,280"/>
+        <polyline fill="none" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"
+          points="60,122 180,79 300,89 420,39 540,57 660,92 780,141 860,134"/>
+        <g fill="#14120e">
+          <circle cx="60" cy="122" r="4"/><circle cx="180" cy="79" r="4"/><circle cx="300" cy="89" r="4"/>
+          <circle cx="420" cy="39" r="4"/><circle cx="540" cy="57" r="4"/><circle cx="660" cy="92" r="4"/>
+          <circle cx="780" cy="141" r="4"/><circle cx="860" cy="134" r="4"/>
+        </g>
+        <g font-size="12" fill="#6b6b72">
+          <text x="50" y="304">Nov 1</text>
+          <text x="170" y="304">Nov 3</text>
+          <text x="290" y="304">Nov 5</text>
+          <text x="410" y="304">Nov 9</text>
+          <text x="530" y="304">Nov 11</text>
+          <text x="650" y="304">Nov 13</text>
+          <text x="770" y="304">Nov 16</text>
+          <text x="842" y="304">Nov 18</text>
+        </g>
+      </svg>
+      <p style="font-size:13px;color:#6b6b72;margin:8px 0 0">Reference points (USD/oz): Nov 1 ~3,901 &middot; Nov 3 ~3,957 &middot; Nov 5 ~4,045 &middot; Nov 9 ~4,116 &middot; Nov 11 ~3,976 &middot; Nov 12 ~3,913 &middot; Nov 16 ~3,875 &middot; Nov 17 ~3,785 &middot; Nov 18 ~3,723.</p>
+    </div>
+    <table style="margin-top:22px">
+      <thead><tr><th>Indicator</th><th>Reading</th><th>Trend</th><th>What it tells you</th></tr></thead>
+      <tbody>
+        <tr><td>Spot gold</td><td>~$3,723/oz (Nov 18)</td><td><span class="tag down">Down from Nov highs</span></td><td>Price for immediate delivery; the benchmark for bars and coins.</td></tr>
+        <tr><td>Spot silver</td><td>~$50/oz (mid-Nov)</td><td><span class="tag neutral">Sideways</span></td><td>Moves in the same direction as gold most of the time.</td></tr>
+        <tr><td>Gold/silver ratio</td><td>~77.5 (Nov 12)</td><td><span class="tag neutral">Elevated</span></td><td>Ounces of silver needed to buy one ounce of gold.</td></tr>
+        <tr><td>Market sentiment</td><td>Rate-hike bets rising</td><td><span class="tag down">Headwind</span></td><td>Higher rate expectations raise the cost of holding non-yielding gold.</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>Important:</strong> Gold prices change every second during trading hours. The figures above are reference points from published reports, not real-time quotes. Always check a live source before buying or selling. Indian retail prices also include import duty, GST, and local dealer premiums, so they differ from the international spot price.</div>
+  </div>
+</section>
+
+<section id="basics">
+  <div class="wrap">
+    <div class="kicker">Fundamentals</div>
+    <h2>What is gold, and why does it have value?</h2>
+    <p class="lead">Gold is a chemical element (Au, atomic number 79) that is rare, durable, does not corrode, and is easy to verify. These traits have made it money, a store of wealth, and a symbol of stability for thousands of years.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">&#9878;</div><h3>Store of value</h3><p>Gold has held purchasing power across centuries and currency regimes, which is why it is often used as a hedge against inflation and currency debasement.</p></div>
+      <div class="card"><div class="icon">&#127974;</div><h3>Central bank reserve asset</h3><p>Governments hold gold as part of their foreign reserves, alongside foreign currencies and bonds. It carries no counterparty or default risk.</p></div>
+      <div class="card"><div class="icon">&#128176;</div><h3>Investment asset</h3><p>Investors use gold for diversification. It often behaves differently from stocks and bonds, especially during periods of market stress.</p></div>
+      <div class="card"><div class="icon">&#128141;</div><h3>Jewellery and industry</h3><p>Jewellery is the largest source of consumer demand, particularly in India and China. Gold is also used in electronics, dentistry, and aerospace.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="factors">
+  <div class="wrap">
+    <div class="kicker">Market drivers</div>
+    <h2>Why gold moves: the key factors</h2>
+    <p class="lead">Gold is priced in US dollars on global markets, so its direction depends on a mix of monetary policy, currency strength, demand flows and risk sentiment. Here are the main forces, in order of influence.</p>
+
+    <div class="factor">
+      <div class="n">1</div>
+      <div><h3>Real interest rates (the most important driver)</h3><p>Gold pays no interest. When real yields (nominal yields minus inflation) rise, the opportunity cost of holding gold increases and prices tend to fall. Falling real yields usually support gold.</p></div>
+      <span class="tag neutral">Strong influence</span>
+    </div>
+    <div class="factor">
+      <div class="n">2</div>
+      <div><h3>US dollar strength</h3><p>Gold is quoted in dollars. A stronger dollar makes gold more expensive for buyers using other currencies, which typically weighs on prices. A weaker dollar tends to lift them.</p></div>
+      <span class="tag neutral">Strong influence</span>
+    </div>
+    <div class="factor">
+      <div class="n">3</div>
+      <div><h3>Central bank buying</h3><p>Central banks, especially in emerging markets, have been net buyers of gold since 2022 to diversify reserves away from the US dollar. Their steady demand provides a floor under prices.</p></div>
+      <span class="tag up">Supportive</span>
+    </div>
+    <div class="factor">
+      <div class="n">4</div>
+      <div><h3>ETF and investment flows</h3><p>Gold-backed exchange-traded funds (ETFs) and bar and coin demand swing with sentiment. Large inflows push prices up, while redemptions can add to selling pressure.</p></div>
+      <span class="tag neutral">Variable</span>
+    </div>
+    <div class="factor">
+      <div class="n">5</div>
+      <div><h3>Inflation expectations</h3><p>Gold is traditionally seen as an inflation hedge. Rising inflation expectations can support prices, but if inflation triggers aggressive rate hikes, the net effect can be negative in the short term.</p></div>
+      <span class="tag neutral">Context-dependent</span>
+    </div>
+    <div class="factor">
+      <div class="n">6</div>
+      <div><h3>Geopolitical risk and safe-haven demand</h3><p>Wars, sanctions, trade disputes and political uncertainty drive investors toward gold. Gains are often sharp but can fade quickly if tensions ease.</p></div>
+      <span class="tag up">Supportive</span>
+    </div>
+    <div class="factor">
+      <div class="n">7</div>
+      <div><h3>Jewellery demand and price sensitivity</h3><p>Physical demand, especially in India and China, is highly price-sensitive. High prices reduce purchases, while dips often bring buyers back in. Festival and wedding seasons matter.</p></div>
+      <span class="tag neutral">Seasonal</span>
+    </div>
+    <div class="factor">
+      <div class="n">8</div>
+      <div><h3>Mine supply and recycling</h3><p>Annual mine output changes slowly, so supply shocks rarely move prices for long. Recycling of old jewellery and scrap rises when prices are high, adding to supply.</p></div>
+      <span class="tag neutral">Slow-moving</span>
+    </div>
+    <div class="factor">
+      <div class="n">9</div>
+      <div><h3>Futures positioning and speculation</h3><p>Trading in COMEX futures and options can amplify short-term moves. Large leveraged positions can cause sharp swings, especially around economic data and central bank meetings.</p></div>
+      <span class="tag neutral">Short-term</span>
+    </div>
+    <div class="factor">
+      <div class="n">10</div>
+      <div><h3>Central bank policy signals</h3><p>Decisions and comments from the US Federal Reserve and other central banks move gold immediately. Expectations of rate cuts tend to support prices, while expected hikes tend to weigh on them.</p></div>
+      <span class="tag neutral">Event-driven</span>
+    </div>
+
+    <div class="card" style="margin-top:26px">
+      <h3>Current picture (November 2026)</h3>
+      <ul class="clean">
+        <li>Gold fell from its mid-November range as the US dollar strengthened and markets priced in possible rate hikes.</li>
+        <li>Inflation fears rose as Middle East peace hopes faded, which weighed on sentiment for non-yielding assets.</li>
+        <li>Structural support remains: central bank demand is expected to at least match 2025 levels, and investment demand is forecast to stay healthy.</li>
+        <li>Jewellery demand is weaker because of high prices, which limits the upside for physical consumption.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="purity">
+  <div class="wrap">
+    <div class="kicker">Quality</div>
+    <h2>Gold purity and karat guide</h2>
+    <p class="lead">Karat measures purity out of 24 parts. Pure gold is 24K (99.9% and above). Lower karats are alloyed with metals like copper, silver or zinc to add hardness.</p>
+    <table>
+      <thead><tr><th>Karat</th><th>Gold content</th><th>Typical use</th><th>Hallmark</th></tr></thead>
+      <tbody>
+        <tr><td>24K</td><td>99.9%</td><td>Bars, coins, investment</td><td>999</td></tr>
+        <tr><td>22K</td><td>91.6%</td><td>Indian jewellery, traditional designs</td><td>916</td></tr>
+        <tr><td>18K</td><td>75.0%</td><td>Fine jewellery, diamond settings</td><td>750</td></tr>
+        <tr><td>14K</td><td>58.5%</td><td>Everyday jewellery, Western markets</td><td>585</td></tr>
+        <tr><td>9K</td><td>37.5%</td><td>Budget jewellery</td><td>375</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:18px">Look for the <strong>BIS hallmark</strong> (in India) and the purity stamp on any item. Hallmarking confirms purity and is a key trust signal when buying jewellery.</p>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="kicker">Tool</div>
+    <h2>Gold value calculator</h2>
+    <p class="lead">Estimate the value of your gold at a reference spot price. Enter a spot price in USD per ounce, the weight, and the karat.</p>
+    <div class="calc">
+      <div><label for="spot">Spot price (USD/oz)</label><input id="spot" type="number" value="3723" min="0" step="1"></div>
+      <div><label for="wt">Weight</label><input id="wt" type="number" value="10" min="0" step="0.01"></div>
+      <div><label for="unit">Unit</label>
+        <select id="unit"><option value="g">Grams</option><option value="oz">Troy ounces</option><option value="tola">Tola (11.66 g)</option></select></div>
+      <div><label for="kt">Karat</label>
+        <select id="kt"><option value="24">24K (99.9%)</option><option value="22">22K (91.6%)</option><option value="18">18K (75%)</option><option value="14">14K (58.5%)</option></select></div>
+      <div class="out"><small>Estimated value (USD, before premiums and taxes)</small><span id="res">$0</span></div>
+      <div class="out" style="background:#2a2418;color:#f6ecc9"><small>Price per gram, 24K (USD)</small><span id="pg">$0</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="invest">
+  <div class="wrap">
+    <div class="kicker">Investing</div>
+    <h2>Ways to invest in gold</h2>
+    <p class="lead">Each option has different costs, liquidity and risks. Match the choice to your goals and holding period.</p>
+    <div class="grid">
+      <div class="card"><h3>Physical bars and coins</h3><p>Full ownership and no counterparty risk. Dealers charge premiums over spot, and there are storage and insurance costs. Buy from reputable, hallmarked sources.</p></div>
+      <div class="card"><h3>Digital gold</h3><p>Small-ticket purchases through apps and platforms. Convenient, but check the custody arrangement and whether the gold is fully backed.</p></div>
+      <div class="card"><h3>Gold ETFs and funds</h3><p>Traded on stock exchanges with low costs and high liquidity. You hold units, not physical metal. Management fees apply.</p></div>
+      <div class="card"><h3>Sovereign Gold Bonds (India)</h3><p>Government-issued bonds linked to gold prices, with a fixed interest component. Issued in tranches by the Reserve Bank of India, subject to the issue calendar and tenure rules.</p></div>
+      <div class="card"><h3>Gold mining stocks</h3><p>Offer leveraged exposure to gold prices, but they also carry company, operational and market risk.</p></div>
+      <div class="card"><h3>Futures and options</h3><p>High leverage and high risk. Suitable only for experienced traders who understand margin and contract mechanics.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">Questions</div>
+    <h2>Frequently asked questions</h2>
+    <p class="lead">&nbsp;</p>
+    <details open><summary>Why is gold sometimes rising when stocks are falling?</summary><p>Gold is often used as a diversifier and a safe haven. During market stress, some investors shift from equities to gold, which can push its price up while stocks decline.</p></details>
+    <details><summary>Why does gold fall when interest rates rise?</summary><p>Gold earns no interest or dividends. When bonds and deposits offer higher returns, holding gold has a higher opportunity cost, so demand tends to weaken.</p></details>
+    <details><summary>What is the difference between spot price and retail price?</summary><p>Spot price is the wholesale price for immediate delivery of pure gold. Retail prices add premiums, making charges, import duties and taxes, so the price you pay is always higher.</p></details>
+    <details><summary>How much gold should I hold in a portfolio?</summary><p>Many advisers suggest a small allocation, often in the range of 5% to 10%, depending on goals and risk tolerance. This is general information only, not personal financial advice.</p></details>
+    <details><summary>Is gold a good long-term investment?</summary><p>Gold has preserved value over long periods but can be volatile in the short term and may go through multi-year flat or down phases. Long-term returns depend on the price you pay and on macro conditions.</p></details>
+    <details><summary>How do I sell gold safely?</summary><p>Compare buyback prices from several reputable dealers, carry your hallmark or purchase invoice, and understand that jewellery is usually bought back at a lower value than bars because of making charges.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Disclaimer:</strong> This guide is for general information and education only. It is not financial, investment, legal or tax advice. Prices are reference figures from published market reports as of mid-November 2026 and may be outdated. Verify live prices and consult a qualified professional before making decisions.</p>
+    <p style="margin-top:14px">Sources referenced: World Gold Council (gold.org), Kitco, ING Think, Khaleej Times, Yahoo Finance, pricegold.net, TradingView.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var spot = document.getElementById('spot'),
+        wt = document.getElementById('wt'),
+        unit = document.getElementById('unit'),
+        kt = document.getElementById('kt'),
+        res = document.getElementById('res'),
+        pg = document.getElementById('pg');
+    var fmt = function(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); };
+    function calc(){
+      var s = parseFloat(spot.value)||0;
+      var w = parseFloat(wt.value)||0;
+      var grams = unit.value==='g' ? w : unit.value==='oz' ? w*31.1035 : w*11.664;
+      var purity = parseInt(kt.value,10)/24;
+      res.textContent = fmt((s/31.1035)*grams*purity);
+      pg.textContent = fmt(s/31.1035);
+    }
+    [spot,wt,unit,kt].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+    calc();
+  })();
+</script>
+</body>
+</html>
